@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="wheel.css">
+    <title>HY-BASE Skillcheck</title>
+</head>
+<body>
+    <div id="sc-root" class="sc-hidden">
+        <div class="sc-card" id="scCard">
+            <div class="sc-wheel-wrap" id="scWheelWrap">
+                <svg class="sc-wheel" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="zoneGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#00f0b5" />
+                            <stop offset="100%" stop-color="#38bdf8" />
+                        </linearGradient>
+                        <linearGradient id="zoneGradActive" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#6effda" />
+                            <stop offset="100%" stop-color="#7dd3fc" />
+                        </linearGradient>
+                    </defs>
+                    <!-- outer decorative ring -->
+                    <circle cx="100" cy="100" r="96" class="sc-outer" />
+                    <!-- tick marks -->
+                    <g id="scTicks"></g>
+                    <!-- base track -->
+                    <circle cx="100" cy="100" r="78" class="sc-track" />
+                    <!-- success zone -->
+                    <circle cx="100" cy="100" r="78" class="sc-zone" id="scZone" />
+                    <!-- inner disc -->
+                    <circle cx="100" cy="100" r="56" class="sc-inner" />
+                </svg>
+
+                <!-- GPU-composited needle layer (butter-smooth 60-240 FPS) -->
+                <div class="sc-needle-layer" id="scNeedle">
+                    <div class="sc-needle-beam"></div>
+                    <div class="sc-needle-dot"></div>
+                </div>
+
+                <div class="sc-center">
+                    <div class="sc-title" id="scTitle">HY-BASE</div>
+                    <div class="sc-count"><span id="scSucc">0</span><small>/</small><span id="scSuccMax">1</span></div>
+                    <div class="sc-key"><span id="scKey">E</span></div>
+                    <div class="sc-help" id="scHelp">PRESS [ E ] IN LINE</div>
+                </div>
+            </div>
+
+            <div class="sc-pips">
+                <div class="sc-pip-row sc-pip-success" id="scPipSuccess"></div>
+                <div class="sc-pip-row sc-pip-failed" id="scPipFailed"></div>
+            </div>
+        </div>
+    </div>
+    <script src="wheel.js"></script>
+</body>
+</html>
